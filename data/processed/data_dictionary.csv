@@ -1,0 +1,73 @@
+table,field,type_or_unit,source,source_field_or_rule
+loan_portfolio,report_date,ISO date,IBRD,End of Period
+loan_portfolio,project_id,text,IBRD,Project ID
+loan_portfolio,region,text,IBRD,Region
+loan_portfolio,country_code,text,IBRD,Country / Economy Code
+loan_portfolio,country,text,IBRD,Country / Economy
+loan_portfolio,statement_project_name,text,IBRD,Project Name
+loan_portfolio,closing_date,ISO date,IBRD,Closed Date (Most Recent)
+loan_portfolio,approval_date,ISO date,IBRD,Board Approval Date
+loan_portfolio,last_disbursement_date,ISO date,IBRD,Last Disbursement Date
+loan_portfolio,original_usd,USD,IBRD,Original Principal Amount (US$)
+loan_portfolio,cancelled_usd,USD,IBRD,Cancelled Amount (US$)
+loan_portfolio,disbursed_usd,USD,IBRD,Disbursed Amount (US$)
+loan_portfolio,undisbursed_usd,USD,IBRD,Undisbursed Amount (US$)
+loan_portfolio,financing_id,text,IBRD,Loan Number
+loan_portfolio,status,text,IBRD,Loan Status
+loan_portfolio,repaid_usd,USD,IBRD,Repaid to IBRD (US$)
+loan_portfolio,obligation_usd,USD,IBRD,Borrower's Obligation (US$)
+loan_portfolio,report_date,ISO date,IDA,End of Period
+loan_portfolio,project_id,text,IDA,Project ID
+loan_portfolio,region,text,IDA,Region
+loan_portfolio,country_code,text,IDA,Country / Economy Code
+loan_portfolio,country,text,IDA,Country / Economy
+loan_portfolio,statement_project_name,text,IDA,Project Name
+loan_portfolio,closing_date,ISO date,IDA,Closed Date (Most Recent)
+loan_portfolio,approval_date,ISO date,IDA,Board Approval Date
+loan_portfolio,last_disbursement_date,ISO date,IDA,Last Disbursement Date
+loan_portfolio,original_usd,USD,IDA,Original Principal Amount (US$)
+loan_portfolio,cancelled_usd,USD,IDA,Cancelled Amount (US$)
+loan_portfolio,disbursed_usd,USD,IDA,Disbursed Amount (US$)
+loan_portfolio,undisbursed_usd,USD,IDA,Undisbursed Amount (US$)
+loan_portfolio,financing_id,text,IDA,Credit Number
+loan_portfolio,status,text,IDA,Credit Status
+loan_portfolio,repaid_usd,USD,IDA,Repaid to IDA (US$)
+loan_portfolio,obligation_usd,USD,IDA,Borrowers Obligation (US$)
+project_reference,project_id,text,World Bank Projects,Project ID
+project_reference,project_name,text,World Bank Projects,Project Name
+project_reference,project_status,text,World Bank Projects,Project Status
+project_reference,project_country,text,World Bank Projects,Country
+project_reference,project_region,text,World Bank Projects,Region
+project_reference,lending_instrument,text,World Bank Projects,Lending Instrument
+annual_financial_flows,institution,text,DS00044,Financier
+annual_financial_flows,fiscal_year,integer,DS00044,Fiscal Year
+annual_financial_flows,region,text,DS00044,Region
+annual_financial_flows,country,text,DS00044,Country / Economy
+annual_financial_flows,gross_usd,USD,DS00044,Gross Disbursement (US$)
+annual_financial_flows,principal_usd,USD,DS00044,Repayments (US$)
+annual_financial_flows,net_usd,USD,DS00044,Net Disbursement (US$)
+annual_financial_flows,interest_usd,USD,DS00044,Interest (US$)
+annual_financial_flows,fees_usd,USD,DS00044,Fees (US$)
+annual_financial_flows,ibrd_commitment_usd,USD,DS00044,IBRD Commitments (US$)
+annual_financial_flows,ida_grant_usd,USD,DS00044,IDA Grant Commitments (US$)
+annual_financial_flows,ida_nonconcessional_usd,USD,DS00044,IDA Non-Concessional Commitments (US$)
+annual_financial_flows,ida_concessional_usd,USD,DS00044,IDA Concessional Commitments (US$)
+annual_financial_flows,ida_other_usd,USD,DS00044,IDA Other Commitments (US$)
+loan_portfolio,institution,text,Derived,Statement family
+loan_portfolio,instrument,text,Derived,Official financing identifier prefix rule
+loan_portfolio,days_until_closing,integer,Derived,closing_date minus report_date in calendar days
+loan_portfolio,monitoring_scope,text,Derived,Selected open status list in metric definitions
+loan_portfolio,project_match,text,Derived,Exact comparison against unique project_reference keys
+annual_financial_flows,commitments_usd,USD,Derived,Sum of five source commitment components
+operational_review_flags,institution,text,loan_portfolio,institution
+operational_review_flags,financing_id,text,loan_portfolio,financing_id
+operational_review_flags,project_id,text,loan_portfolio,project_id
+operational_review_flags,country,text,loan_portfolio,country
+operational_review_flags,region,text,loan_portfolio,region
+operational_review_flags,status,text,loan_portfolio,status
+operational_review_flags,closing_date,ISO date,loan_portfolio,closing_date
+operational_review_flags,undisbursed_usd,USD,loan_portfolio,undisbursed_usd
+operational_review_flags,days_until_closing,integer,loan_portfolio,days_until_closing
+operational_review_flags,report_date,ISO date,loan_portfolio,report_date
+operational_review_flags,review_flag,text,Derived,Triggered review rule
+operational_review_flags,suggested_action,text,Derived,Suggested manual check
