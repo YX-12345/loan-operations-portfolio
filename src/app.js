@@ -15,23 +15,93 @@ for (const [file,label] of Object.entries({loan_portfolio:"Financing snapshot",a
 for (const [path,label] of [["docs/metric_definitions.md","Metric definitions"],[filePath+"data_quality_report.md","Validation report"],["docs/tableau_build_guide.md","Tableau build guide"],["docs/refresh_instructions.md","Monthly refresh"]]) {
   link(byId("docs"),label,path,true); byId("docs").append("　");
 }
-let apiLoaded = false;
+let tableauApi;
+const compactDashboard = matchMedia("(max-width: 700px)");
+
 for (const box of document.querySelectorAll("[data-view]")) {
-  const raw = window.TABLEAU_VIEWS?.[box.dataset.view];
-  if (!raw) continue;
-  let url;
-  try { url = new URL(raw); } catch {}
-  if (!url || url.origin !== "https://public.tableau.com" || !/^\/views\/[^/]+\/[^/]+\/?$/.test(url.pathname)) {
-    box.lastElementChild.textContent="Invalid Tableau view address. Check the dashboard configuration."; continue;
+  const view = window.TABLEAU_VIEWS?.[box.dataset.view];
+  if (!view || !/^https:\/\/public\.tableau\.com\/views\/[\w-]+\/[\w-]+$/.test(view.url)) continue;
+
+  const viewport = box.querySelector(".tableau-viewport");
+  const status = box.querySelector(".tableau-status");
+  const showButton = box.querySelector("button");
+  let started = false;
+  let ready = false;
+  showButton.hidden = false;
+
+  function resizeDashboard() {
+    viewport.hidden = compactDashboard.matches && !started;
+    if (viewport.hidden) return;
+    const scale = compactDashboard.matches ? 1 : Math.max(0.82, Math.min(1, viewport.clientWidth / view.width));
+    viewport.style.setProperty("--tableau-scale", scale);
+    viewport.style.minHeight = Math.ceil(view.height * scale) + "px";
+    if (ready) {
+      status.textContent = Math.floor(view.width * scale) > viewport.clientWidth
+        ? "Scroll horizontally to see the full dashboard."
+        : "";
+    }
   }
-  if (!apiLoaded) {
-    const script=document.createElement("script");script.type="module";script.src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js";
-    document.head.append(script);apiLoaded=true;
+
+  const resizeObserver = new ResizeObserver(resizeDashboard);
+  resizeDashboard();
+  resizeObserver.observe(box);
+
+  async function loadDashboard() {
+    if (started) return;
+    started = true;
+    visibility.disconnect();
+    showButton.hidden = true;
+    resizeDashboard();
+    viewport.setAttribute("aria-busy", "true");
+    status.textContent = "Loading Tableau dashboard…";
+
+    function showFallback() {
+      clearTimeout(timeout);
+      resizeObserver.disconnect();
+      viewport.replaceChildren();
+      viewport.hidden = true;
+      viewport.removeAttribute("aria-busy");
+      status.textContent = "The embedded dashboard could not load. Use the link above to open it in Tableau Public.";
+    }
+
+    const timeout = setTimeout(showFallback, 40000);
+    try {
+      tableauApi ??= import("https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js");
+      const { TableauViz, TableauEventType } = await tableauApi;
+      if (viewport.hidden) return;
+      const viz = new TableauViz();
+      viz.src = view.url;
+      viz.width = viz.style.width = view.width + "px";
+      viz.height = viz.style.height = view.height + "px";
+      viz.device = "desktop";
+      viz.toolbar = "bottom";
+      viz.hideTabs = true;
+
+      viz.addEventListener(TableauEventType.FirstInteractive, () => {
+        clearTimeout(timeout);
+        ready = true;
+        viewport.removeAttribute("aria-busy");
+        viewport.tabIndex = 0;
+        resizeDashboard();
+      }, { once: true });
+      viz.addEventListener(TableauEventType.VizLoadError, showFallback, { once: true });
+      viewport.append(viz);
+    } catch {
+      showFallback();
+    }
   }
-  box.lastElementChild.textContent="Loading Tableau. If the view is unavailable, use the workbook link.";
-  const viz=document.createElement("tableau-viz");viz.setAttribute("src",url.href);viz.setAttribute("toolbar","bottom");
-  viz.addEventListener("firstinteractive",()=>{box.querySelector("span").hidden=true;});
-  link(box,"Open workbook on Tableau Public",url.href);box.append(viz);
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !compactDashboard.matches) loadDashboard();
+  }, { rootMargin: "350px 0px" });
+  visibility.observe(box);
+  compactDashboard.addEventListener("change", () => {
+    if (started) return;
+    resizeDashboard();
+    visibility.unobserve(box);
+    visibility.observe(box);
+  });
+  showButton.addEventListener("click", loadDashboard);
 }
 let page=0;
 function renderQueue() {
