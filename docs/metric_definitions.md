@@ -12,10 +12,16 @@ See data/processed/data_dictionary.csv for every exported field and its exact or
 | Instrument | Official identifier rules. IBRDB/IBRDG designate guarantees, other IBRD IDs loans. IDAB/IDAG designate guarantees, IDAD/IDAH/IDAE grants, other IDA IDs credits. |
 | Annual commitments | Row sum of IBRD commitments and the four IDA commitment fields, null if any component is absent. Aggregate by financier and FY within the flows extract. Country/economy includes regional recipients and a World category. |
 | Annual gross and net disbursements; principal repayments | Sum the corresponding reported DS00044 USD fields. Gross less principal is a check on reported net. Interest and fees remain separate. Latest FY is year to date. |
-| Open status | Analytical selection: Approved, Signed, Effective, Disbursing and Disbursing&Repaying. Other statuses retained in snapshot. |
-| Closing window | Open status, undisbursed USD greater than zero and 0 through N calendar days from statement date to most recent closing date, inclusive. N is 30, 90 or 180. |
-| Past closing date | Same open status and positive balance, closing date earlier than report date. May reflect timing, permitted post-closing activity or a later update. Verify before interpretation. |
-| Missing date or project reference | An open-status record lacks a closing date, or a financing's project ID fails an exact match to the project reference. A project may be missing from one export for coverage or vintage reasons. |
-| Review check count | One row per financing and reason. Use a distinct financing key for workload counts. Dollar amounts repeat when a record triggers several rules. |
 
-Thresholds are independent analytical assumptions. Arrears, designated account balances, processing owners, disbursement approvals and case response times require evidence beyond these public files.
+## Operational review
+
+| Review condition | Calculation and scope |
+|---|---|
+| Open status | Selected analytical statuses are Approved, Signed, Effective, Disbursing, and Disbursing&Repaying. The portfolio snapshot includes other statuses. |
+| Closing window | The financing has an open status and a positive undisbursed USD balance. The latest published closing date falls from 0 through N calendar days after the statement date, inclusive. N is 30, 90, or 180. |
+| Past closing date | The financing has an open status and a positive undisbursed USD balance. The closing date is earlier than the statement date. Compare the latest available date, status, and remaining balance before interpreting the flag. |
+| Missing closing date | The financing has an open status and no closing date. This separate check has no balance threshold. |
+| Project reference | The financing's Project ID is missing or fails an exact match to the unique project reference keys. This separate check applies across statuses and balances. Verify identifier consistency and source coverage. |
+| Review check count | Count one row per financing and reason. Count distinct institution/financing keys for the number of financings for review. Dollar amounts can repeat when a financing triggers several checks. |
+
+Use the snapshot for balance totals. Use annual flow records for activity by fiscal year and financier. Use the review extract to count checks and identify records for follow-up. These independent screening criteria rely on the source records and statement date. Verifying arrears, account balances, eligibility, or a case outcome requires other evidence.

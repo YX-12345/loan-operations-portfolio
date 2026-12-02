@@ -1,20 +1,20 @@
 # Client support reference set
 
-This independent demonstration searches seven short guidance records maintained in `support.js`. Each record includes issue terms, an editorial summary, an editable suggested reply, and its public reference. The search runs entirely in the browser, without a model, external API, account lookup, message transmission or persistent inquiry storage. Use fictional inquiries. AI assistance was used in developing the code, drafting the reference summaries and preparing tests. The operator should check the cited reference and applicable financing instructions before reusing any wording.
+The prototype helps a reviewer move from inquiry classification to investigation, public guidance, a draft response, a handling decision, and follow-up. Local keywords and case-specific rules select references and editable templates. AI assisted with development and drafting. The published prototype runs deterministic rules in the visitor's browser. It stores no cases and sends no inquiry content to a server. Copy controls copy only the edited draft or a summary drawn from the displayed template.
 
-| Reference | Material used | Source date |
-| --- | --- | --- |
-| [Client Connection](https://ebizprd.worldbank.org/wfa/ccloginpage.html) | Registration resources, available formats and borrower eLearning. | Live portal, reviewed December 1, 2026. |
-| [FundsChain initiative](https://ebizprd.worldbank.org/wfa/funds_chain.html) | Fund traceability, restricted platform access and public orientation, FAQs and course links. Project participation and enrollment require separate confirmation. | Live resource, reviewed December 1, 2026. |
-| [Loan Handbook for World Bank Borrowers](https://ebizprd.worldbank.org/Excel%20Templates/ReferenceContentPdf/Disbursement_Handbook_English.pdf#page=4) | Introduction on loan operations support. Section 4.2, paragraphs 122–125, addresses disbursement methods and documentation. Sections 4.2.2.2–4.2.2.4 address designated accounts and evidence. The financing-specific current letter governs the applicable instructions. | Public PDF, introduction bears June 2016 copyright. Reviewed December 1, 2026. |
-| [WBG Controller biography](https://www.worldbank.org/en/about/people/z/zinga-venner) | Background on controllership oversight of portfolio servicing, accounting, administration and reporting. | Reviewed December 1, 2026. |
+| Public reference | How the prototype uses it |
+| --- | --- |
+| [Client Connection](https://ebizprd.worldbank.org/wfa/ccloginpage.html) | Links to standard and non-smartphone registration guidance, a demonstration, and borrower eLearning. The prototype treats lockouts, resets, and access verification as case-specific. |
+| [IBRD statement](https://financesone.worldbank.org/d/DS00047) and [IDA statement](https://financesone.worldbank.org/d/DS00001) | Point reviewers to the public dataset column definitions when comparing financing records and balances. |
+| [Loan Handbook for World Bank Borrowers](https://ebizprd.worldbank.org/Excel%20Templates/ReferenceContentPdf/Disbursement_Handbook_English.pdf#page=4) | The introduction describes disbursement and billing support. Section 4.2 describes methods and documentation, including designated account advances. Use the current financing-specific instructions for a real case. |
+| [FundsChain public guidance](https://ebizprd.worldbank.org/wfa/funds_chain.html) and [FundsChain FAQ](https://ebizprd.worldbank.org/assets/docs/FundsChain-FAQs-External.pdf#page=8) | Point users to the public overview, FAQs, and course listing. The FAQ addresses access for authorized users. Project-specific participation and permissions require confirmation. |
 
-## Retrieval and human review
+Checked against the public sources in December 2026. The links are publicly accessible. Platform access, account verification, and course enrollment are handled by the relevant provider.
 
-Search normalizes punctuation, case and whitespace, then scores exact whole words and phrases. Multiword terms receive greater weight. Explicit mentions of FundsChain or designated accounts receive a topic preference. Financial discrepancy phrases receive priority over routine guidance. Case-specific terms such as approval and payment status add a specialist-review recommendation. Unrecognized questions produce a clarification draft. The user can edit the suggested response locally. The workflow neither transmits the reply nor changes a transaction.
+## Assessment boundaries
 
-The rules and suggested review route are design choices for this portfolio. English keywords can miss paraphrases, spelling mistakes, other languages, conflicting intent and sensitive requests. A guidance match does not establish that an inquiry is routine. For real use, a subject-matter reviewer would own the references and routinely recheck them. Recheck the linked documents and update the summaries and tests when guidance changes.
+The prototype ranks whole words and phrases in English. It favors specific topics over general terms and flags wording that may involve credentials, account data, approvals, or case-specific action. Ambiguous and unsupported inquiries get a clarification request or a referral. A matching reference is a starting point for a reviewer. A reviewer should check the evidence and choose an authorized channel before sharing advice about an individual case.
 
-## Verification
+Use fictional inquiries. The pattern rules can miss paraphrases and sensitive requests that use unfamiliar wording. The example on recurring balance questions shows how a team could improve an FAQ. It does not represent measured volumes or outcomes.
 
-Run `node --test demos/support.test.cjs` from the repository root. The 13 cases cover all four sample inquiries, documentation, project-specific approval, correction or reset requests, mixed topics, unrecognized text, markup-like input and blank inquiries. The component has a single-column CSS breakpoint at 760 pixels. Browser rendering verification is recorded separately in the implementation report. External portal functionality behind sign-in was outside this demonstration.
+Run `node --test demos/support.test.cjs` to check classifications and handling decisions.
