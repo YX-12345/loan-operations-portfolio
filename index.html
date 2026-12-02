@@ -2,18 +2,29 @@
 <a class="skip" href="#main">Skip to workspace</a>
 <header><div class="brand"><span class="mark" aria-hidden="true">▤</span> Loan operations</div><span>Independent portfolio</span></header>
 <div class="shell"><aside><nav aria-label="Portfolio sections"><a href="#overview">Overview</a><a href="#financial">Financial Insights</a><a href="#operations">Operations Insights</a><a href="#digital">Digital Solutions</a><a href="#method">Data &amp; Methodology</a></nav></aside>
-<main id="main"><section id="overview"><div class="hero"><p class="kicker">IBRD &amp; IDA · Lending operations</p><h1>Loan Operations &amp;<br>Digital Solutions</h1><p class="sub">Financial Insights, Operational Monitoring, and Intelligent Business Processes</p><div class="heroActions"><a class="button" href="#financial">Explore Financial Insights</a><a href="#operations">Explore Operations Insights</a><a href="#digital">Try client support</a></div></div>
-<p class="lede">Explore the lending position, identify records for follow-up and prepare responses to client questions using public World Bank data and guidance.</p>
-<div class="metrics"><div><small>Financing records</small><strong id="records">—</strong></div><div><small>Distinct project IDs in statements</small><strong id="projects">—</strong></div><div><small>Financial reporting period</small><strong id="period">—</strong></div></div></section>
+<main id="main">
+<section id="overview">
+  <div class="hero">
+    <p class="kicker">IBRD &amp; IDA · Lending operations</p>
+    <h1>Loan Operations &amp;<br>Digital Solutions</h1>
+    <p class="sub">Analyze financing positions, identify records for follow-up, and work through client inquiries using public World Bank data and guidance.</p>
+  </div>
+  <dl class="project-deliverables">
+    <div><dt><a href="#financial">Financial Analytics</a></dt><dd>Explore portfolio composition, financing balances, and annual financial flows in Tableau.</dd></div>
+    <div><dt><a href="#operations">Operational Monitoring &amp; Data Stewardship</a></dt><dd>Screen financing records for follow-up, verify project references, and review the underlying data checks.</dd></div>
+    <div><dt><a href="#digital">Digital Client Support</a></dt><dd>Classify an inquiry, prepare a response from public guidance, and decide what to escalate or follow up.</dd></div>
+  </dl>
+  <div class="metrics"><div><small>Financing records</small><strong id="records">—</strong></div><div><small>Distinct project IDs in statements</small><strong id="projects">—</strong></div><div><small>Financing snapshot date</small><strong id="period">—</strong></div></div>
+</section>
 <section id="financial">
   <h2>Financial Insights</h2>
-  <p>Explore IBRD and IDA financing positions, annual financial flows, regional balances, and financing-level records using published World Bank data.</p>
+  <p>Compare the October 31, 2026 IBRD and IDA portfolio snapshot by institution, instrument, and region. The snapshot shows financing-level balances, including borrower obligations and undisbursed amounts, on that date. The separate annual series tracks commitments, disbursements, and repayments across FY2017–FY2026.</p>
   <details class="tableau-guide">
     <summary>How to use this dashboard</summary>
     <ul>
       <li>Portfolio filters update the indicators, regional balances, financing composition, and detail table. All financing statuses are included by default.</li>
       <li>Select a region or financing instrument in the charts to filter the detail table.</li>
-      <li>Annual financial flows use a separate source and institution filter. They cover completed fiscal years FY2017–FY2026.</li>
+      <li>Use the separate Annual Flows Institution filter to compare fiscal-year activity.</li>
     </ul>
   </details>
   <div class="tableau-embed" data-view="financial">
@@ -36,7 +47,15 @@
       <li>The full portfolio status distribution and project reference data quality indicators are independent of the review controls.</li>
     </ul>
   </details>
-  <p class="tableau-note">Review flags identify records that may warrant verification. They do not establish compliance findings or official risk classifications. A financing may trigger more than one check.</p>
+  <div class="operational-findings">
+    <h3>Key Findings &amp; Operational Implications</h3>
+    <ul>
+      <li><strong>525 past-closing-date checks.</strong> Confirm the latest closing date, status, and undisbursed balance together before deciding whether follow-up is needed.</li>
+      <li><strong>312 closing-window checks in the default 90-day view.</strong> Confirm the latest closing date and remaining balance to prioritize which records to review.</li>
+      <li><strong>164 financing records with unmatched project references.</strong> The statement match rate was 99.22%. Check the project identifier and export coverage before requesting a correction.</li>
+    </ul>
+    <p class="tableau-note">Counts reflect the October 31, 2026 snapshot. Review flags are independent screening criteria for manual verification. They do not establish compliance findings or official risk classifications. A financing may trigger several checks.</p>
+  </div>
   <div class="tableau-embed" data-view="operations">
     <div class="tableau-actions">
       <a href="https://public.tableau.com/app/profile/yu1607/viz/LoanOperationsDigitalSolutions/OperationsInsights" aria-label="Open in Tableau Public, Operations Insights">Open in Tableau Public</a>
@@ -45,8 +64,39 @@
     <p class="tableau-status" role="status"></p>
     <div class="tableau-viewport" role="region" aria-label="Operations Insights interactive dashboard" hidden></div>
   </div>
-<div class="panel"><h3>Operational review queue</h3><p>Search the published review flags by financing or project ID, country, or region. Each row shows one suggested check.</p><div class="controls"><label>Review reason<select id="reason"><option>Closing window</option><option>Past closing date</option><option>Project reference</option><option>Missing closing date</option><option>All reasons</option></select></label><label>Closing window<select id="days"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="180">180 days</option></select></label><label>Institution<select id="inst"><option>All</option><option>IBRD</option><option>IDA</option></select></label><label>Find a record<input id="search" placeholder="ID, country or region"></label></div><p id="result" role="status"></p><div class="scroll" tabindex="0" aria-label="Scrollable review queue"><table><thead><tr><th>Financing / project</th><th>Country / status</th><th>Closing date</th><th>Days</th><th>Undisbursed USD</th><th>Suggested verification</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev">Previous</button><button id="next">Next</button></div></div></section>
-<section id="digital"><h2>Digital Solutions</h2><h3>Client support desk</h3><p>Search seven public guidance topics, inspect the matched terms and edit a suggested reply. This demonstration uses local keyword rules.</p><div id="support"></div></section>
-<section id="method"><h2>Data &amp; Methodology</h2><p>Two financing statements supply the snapshot. A separate country/economy series supplies annual flows. The Projects workbook supplies descriptive attributes through an exact Project ID match.</p><dl><dt>Source updates for this release</dt><dd>IBRD · Nov 30, 2026 &nbsp; / &nbsp; IDA · Dec 1, 2026<br>Projects workbook · Dec 1, 2026. Annual flows CSV omits an update timestamp.</dd><dt>Processed data refreshed</dt><dd id="refresh">Unavailable</dd></dl><h3>Tableau-ready downloads</h3><div class="files" id="files"></div><details><summary>Source records and documentation</summary><ul><li><a href="https://financesone.worldbank.org/d/DS00047">IBRD statement</a> · <a href="https://financesone.worldbank.org/d/DS00001">IDA statement</a> · <a href="https://financesone.worldbank.org/d/DS00044">Net flows &amp; commitments</a> (CC BY 4.0)</li><li><a href="https://projects.worldbank.org/en/projects-operations/projects-list">Projects &amp; Operations</a> · Project export includes additional one-to-many worksheets, excluded from financial joins.</li></ul><div id="docs"></div></details></section>
+  <details class="review-lookup"><summary>Search the published review flags</summary>
+    <p>Look up a financing or project ID, country, or region in the October 31 snapshot. Each row represents one check. These controls apply to this lookup.</p><div class="controls"><label>Review reason<select id="reason"><option>Closing window</option><option>Past closing date</option><option>Project reference</option><option>Missing closing date</option><option>All reasons</option></select></label><label>Closing window<select id="days"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="180">180 days</option></select></label><label>Institution<select id="inst"><option>All</option><option>IBRD</option><option>IDA</option></select></label><label>Find a record<input id="search" placeholder="ID, country or region"></label></div><p id="result" role="status"></p><div class="scroll" tabindex="0" aria-label="Scrollable review queue"><table><thead><tr><th>Financing / project</th><th>Country / status</th><th>Closing date</th><th>Days</th><th>Undisbursed USD</th><th>Suggested verification</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button id="prev">Previous</button><button id="next">Next</button></div></details></section>
+<section id="digital">
+  <h2>Digital Solutions</h2>
+  <h3>Client Support &amp; Issue Resolution Prototype</h3>
+  <p>Assess a fictional inquiry, decide what to verify, and prepare a response from public World Bank guidance. The prototype matches keywords to a local reference set and suggests when a case needs follow-up or authorized review.</p>
+  <div id="support"></div>
+  <p class="process-example"><strong>Illustrative process improvement.</strong> If similar balance questions recur, add an FAQ entry or reusable reply that explains which reporting dates, currencies, and financing measures to compare. Record which question remains unclear before revising the guidance.</p>
+</section>
+<section id="method">
+  <h2>Data &amp; Methodology</h2>
+  <dl class="method-summary">
+    <dt>Sources and reporting periods</dt>
+    <dd>IBRD and IDA statements provide the October 31, 2026 financing snapshot. The separate Finances One extract reports annual flows by financier and economy. The December 1, 2026 Projects export supplies project reference attributes.</dd>
+    <dt>Records and matching</dt>
+    <dd>Financing records are keyed by institution and financing ID. Distinct project IDs are counted separately. Project IDs are matched exactly to the Projects export. Financing records with missing or unmatched references stay in the portfolio.</dd>
+    <dt>Review rules</dt>
+    <dd>Closing-window and past-closing checks require an open status and a positive undisbursed balance. The 30-, 90-, and 180-day windows run from the statement date. Missing closing dates for open records and unresolved project references are separate checks.</dd>
+    <dt>Reconciliation and limitations</dt>
+    <dd>Balance totals come from the one-row-per-financing snapshot. Review rows can repeat a financing, and annual flow rows use a different reporting unit. Validation checks the keys, preserves balances through project matching, and reconciles gross disbursements less principal repayments to reported net flows. Public exports reflect their reporting periods and coverage.</dd>
+    <dt>Processed data refreshed</dt>
+    <dd id="refresh">Unavailable</dd>
+  </dl>
+  <h3>Metric definitions and validation</h3>
+  <div id="docs" class="files"></div>
+  <h3>Tableau-ready downloads</h3>
+  <div class="files" id="files"></div>
+  <details><summary>Public source datasets</summary>
+    <ul>
+      <li><a href="https://financesone.worldbank.org/d/DS00047">IBRD statement</a> · <a href="https://financesone.worldbank.org/d/DS00001">IDA statement</a> · <a href="https://financesone.worldbank.org/d/DS00044">Net flows &amp; commitments</a> (CC BY 4.0)</li>
+      <li><a href="https://projects.worldbank.org/en/projects-operations/projects-list">Projects &amp; Operations</a> · The workbook's one-to-many detail sheets are excluded from the financing join.</li>
+    </ul>
+  </details>
+</section>
 <footer>Independent professional portfolio demonstration using publicly available and/or synthetic data. Not an official World Bank product, operational system, or representation of internal business processes.</footer></main></div>
 <script src="config/tableau.js"></script><script src="data/processed/preview.js"></script><script src="demos/support.js"></script><script src="src/app.js"></script></body></html>

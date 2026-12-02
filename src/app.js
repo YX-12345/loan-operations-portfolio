@@ -12,8 +12,14 @@ function link(parent, label, url, download=false) {
 }
 for (const [file,label] of Object.entries({loan_portfolio:"Financing snapshot",annual_financial_flows:"Annual flows",project_reference:"Project reference",operational_review_flags:"Review flags",data_dictionary:"Field dictionary"}))
   link(byId("files"),label,filePath+file+".csv",true);
-for (const [path,label] of [["docs/metric_definitions.md","Metric definitions"],[filePath+"data_quality_report.md","Validation report"],["docs/tableau_build_guide.md","Tableau build guide"],["docs/refresh_instructions.md","Monthly refresh"]]) {
-  link(byId("docs"),label,path,true); byId("docs").append("　");
+for (const [path, label] of [
+  ["docs/metric_definitions.md", "Metric and review rule definitions"],
+  [filePath+"data_quality_report.md", "Validation report"],
+  ["docs/refresh_instructions.md", "Monthly refresh procedure"],
+  ["docs/tableau_build_guide.md", "Tableau build guide"],
+  ["demos/source-notes.md", "Client support references"],
+]) {
+  link(byId("docs"), label, path, true);
 }
 let tableauApi;
 const compactDashboard = matchMedia("(max-width: 700px)");
