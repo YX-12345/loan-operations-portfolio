@@ -30,12 +30,12 @@
         "Compare the source and reporting date of each figure. Check currency, USD conversion basis, and the measure being compared.",
         "Ask what statements or supporting records were compared. Use an authorized channel for any underlying records."
       ],
-      clarify: "Confirm the financing identifier, both reporting dates and sources, currency, measure definition, and available supporting records.",
+      clarify: "Ask which two sources were compared and whether the user can confirm their reporting dates and measure names.",
       references: [
-        { label: "Finances One IBRD and IDA statement definitions", url: "https://financesone.worldbank.org/d/DS00047", note: "Use the institution's published column definitions to compare balances on a consistent basis.", related: { label: "IDA statement", url: "https://financesone.worldbank.org/d/DS00001" } },
+        { label: "Finances One IBRD statement", url: "https://financesone.worldbank.org/d/DS00047", note: "Use the institution's published column definitions to compare balances on a consistent basis.", related: { label: "IDA statement", url: "https://financesone.worldbank.org/d/DS00001" } },
         { label: "Loan Handbook for World Bank Borrowers, introduction", url: handbook + "#page=4", note: "The handbook describes the role of Loan Operations in disbursement and billing support." }
       ],
-      reply: "Thanks for flagging the difference. First, let's confirm that the two figures refer to the same financing, reporting date, currency basis, and measure. Those differences can explain why balances appear inconsistent. If the comparison still differs or needs a correction, please raise it through your authorized support channel so a specialist can verify the underlying records.",
+      reply: "Please confirm that both figures refer to the same financing, reporting date, currency basis, and measure. If they still differ, please share the comparison through your authorized support channel so a specialist can verify the underlying records.",
       escalate: "Refer any unresolved difference, requested correction, or financial determination to authorized Loan Operations support. Review of underlying records is needed before attributing the difference to an error.",
       followUp: "Document the sources, dates, measure and comparison result. Record the referral reference and confirm who will follow up."
     },
@@ -119,7 +119,7 @@
 
   function classify(text) {
     const query = " " + normalize(text) + " ";
-    const sensitive = /\b(password|verification code|activation code|bank details|bank account number|routing number|account number|confidential|personal financial|bank statement|payment instructions|social security|ssn)\b/.test(query)
+    const sensitive = /\b(password|verification code|activation code|bank details|bank account number|routing number|account number|confidential|personal financial|(?:my|our|personal) bank statement|payment instructions|social security|ssn)\b/.test(query)
       || /\b\d{8,}\b/.test(query);
     const accountIssue = /\b(reset|locked out|account locked|unlock|(?:cant|cannot) (?:log in|sign in|access)|(?:my|our) account|account specific|permission\w*)\b/.test(query);
     const financialAction = /\b(approv\w*|eligib\w*|(?:authorize|correct|update|change) (?:it|our|my|the)|(?:our|my) (?:payment|withdrawal|disbursement)|payment status)\b/.test(query);
