@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b40"><title>Loan Operations &amp; Digital Solutions</title><link rel="stylesheet" href="src/style.css"><link rel="stylesheet" href="demos/support.css"></head><body>
 <a class="skip" href="#main">Skip to workspace</a>
-<header><div class="brand"><span class="mark" aria-hidden="true">▤</span> Loan operations</div><span>Independent portfolio</span></header>
+<header><div class="brand"><span class="mark" aria-hidden="true">▤</span> Loan operations</div></header>
 <div class="shell"><aside><nav aria-label="Portfolio sections"><a href="#overview">Overview</a><a href="#financial">Financial Insights</a><a href="#operations">Operations Insights</a><a href="#digital">Digital Solutions</a><a href="#method">Data &amp; Methodology</a></nav></aside>
 <main id="main">
 <section id="overview">
@@ -54,7 +54,7 @@
       <li><strong>312 closing-window checks in the default 90-day view.</strong> Confirm the latest closing date and remaining balance to prioritize which records to review.</li>
       <li><strong>164 financing records with unmatched project references.</strong> The statement match rate was 99.22%. Check the project identifier and export coverage before requesting a correction.</li>
     </ul>
-    <p class="tableau-note">Counts reflect the October 31, 2026 snapshot. Review flags are independent screening criteria for manual verification. They do not establish compliance findings or official risk classifications. A financing may trigger several checks.</p>
+    <p class="tableau-note">Counts reflect the October 31, 2026 snapshot. Review flags identify records for manual verification. A financing may trigger several checks.</p>
   </div>
   <div class="tableau-embed" data-view="operations">
     <div class="tableau-actions">
@@ -75,9 +75,18 @@
 </section>
 <section id="method">
   <h2>Data &amp; Methodology</h2>
+  <h3 id="sources">Data Sources</h3>
   <dl class="method-summary">
-    <dt>Sources and reporting periods</dt>
-    <dd>IBRD and IDA statements provide the October 31, 2026 financing snapshot. The separate Finances One extract reports annual flows by financier and economy. The December 1, 2026 Projects export supplies project reference attributes.</dd>
+    <dt>World Bank Finances One</dt>
+    <dd><a href="https://financesone.worldbank.org/d/DS00047">IBRD Statement of Loans and Guarantees</a> · IBRD financing records as of October 31, 2026.</dd>
+    <dd><a href="https://financesone.worldbank.org/d/DS00001">IDA Statement of Credits, Grants and Guarantees</a> · IDA financing records as of October 31, 2026.</dd>
+    <dd><a href="https://financesone.worldbank.org/d/DS00044">IBRD and IDA Net Flows &amp; Commitments</a> · Annual commitments, disbursements, and repayments by financier and economy.</dd>
+    <dd>The three Finances One datasets are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</dd>
+    <dt>World Bank Projects &amp; Operations</dt>
+    <dd><a href="https://projects.worldbank.org/en/projects-operations/projects-list">Projects List</a> · The December 1, 2026 workbook export supplies the project IDs and attributes used for matching.</dd>
+  </dl>
+  <h3>Methodology</h3>
+  <dl class="method-summary">
     <dt>Records and matching</dt>
     <dd>Financing records are keyed by institution and financing ID. Distinct project IDs are counted separately. Project IDs are matched exactly to the Projects export. Financing records with missing or unmatched references stay in the portfolio.</dd>
     <dt>Review rules</dt>
@@ -91,12 +100,6 @@
   <div id="docs" class="files"></div>
   <h3>Tableau-ready downloads</h3>
   <div class="files" id="files"></div>
-  <details><summary>Public source datasets</summary>
-    <ul>
-      <li><a href="https://financesone.worldbank.org/d/DS00047">IBRD statement</a> · <a href="https://financesone.worldbank.org/d/DS00001">IDA statement</a> · <a href="https://financesone.worldbank.org/d/DS00044">Net flows &amp; commitments</a> (CC BY 4.0)</li>
-      <li><a href="https://projects.worldbank.org/en/projects-operations/projects-list">Projects &amp; Operations</a> · The workbook's one-to-many detail sheets are excluded from the financing join.</li>
-    </ul>
-  </details>
 </section>
-<footer>Independent professional portfolio demonstration using publicly available and/or synthetic data. Not an official World Bank product, operational system, or representation of internal business processes.</footer></main></div>
+<footer><a href="#sources">Data Sources</a></footer></main></div>
 <script src="config/tableau.js"></script><script src="data/processed/preview.js"></script><script src="demos/support.js"></script><script src="src/app.js"></script></body></html>
